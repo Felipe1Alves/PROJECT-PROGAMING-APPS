@@ -1,0 +1,19 @@
+{
+    "clientes" : [
+        {
+            "nome " : "Ana Silva",
+            "email" : "ana@gmail.com",
+            "telefone" : "71 6546213"
+        },
+        {
+            "nome" : "Marta Santos",
+            "email" : "marta@gmail.com",
+            "telefone" : "71 4165132"
+        },
+        {
+             "nome " : "José Santana",
+            "email" : "jose@gmail.com",
+            "telefone" : "71 1651351"
+        }
+    ]
+}
