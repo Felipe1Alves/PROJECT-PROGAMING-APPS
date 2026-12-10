@@ -19,7 +19,7 @@ export default function Cadastrar() {
         // O catch é para capturar o erro e mostrar uma mensagem
         // mais organizada para o usuário.
         try{
-            await api.post('/usuarios', {nome, email, telefone})
+            await api.post('/clientes', {nome, email, telefone})
             setNome('')
             setEmail('')
             setTelefone('')

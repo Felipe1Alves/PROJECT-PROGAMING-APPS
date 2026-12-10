@@ -1,12 +1,28 @@
 
+import { BrowserRouter } from 'react-router-dom'
 import './App.css'
+import Cabecalho from './components/Cabecalho'
+import HomePage from './pages/HomePage'
+
 
 function App() {
 
 
   return (
     <>
-      <h1>MEU PROJETO</h1>
+      <BrowserRouter>
+      <Cabecalho/>
+      <main>
+        <Route path={'/'element={<HomePage />}/>
+        <Route path={'/cadastrar' ={<CadastrarPage />}/>
+        <Route path={'/cadastrar' ={<CadastrarPage />}/>
+        <Route path={'/cadastrar' ={<CadastrarPage />}/>
+
+      </main>
+      
+
+      </BrowserRouter>
+
     </>
   )
 }
