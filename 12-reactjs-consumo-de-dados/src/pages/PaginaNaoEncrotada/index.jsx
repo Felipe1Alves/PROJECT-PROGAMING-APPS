@@ -1,5 +1,5 @@
 import './style.css'
-import paginaNaoEncontrada from '../../assets/pagina-nao-encontrada.png'
+import paginaNaoEncontrada from '../../assets/pagina-nao-encontrada.jpg'
 import { Link } from 'react-router-dom'
 
 export default function PaginaNaoEncrontrada() {
