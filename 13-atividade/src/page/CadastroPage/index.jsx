@@ -6,6 +6,7 @@ export default function CadastroPage() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
+  const [idade, setIdade] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
@@ -20,10 +21,11 @@ export default function CadastroPage() {
     // O catch é para capturar o erro e mostrar uma mensagem
     // mais organizada para o usuário.
     try {
-      await api.post('/clientes', { nome, email, telefone })
+      await api.post('/alunos', { nome, email, telefone,idade })
       setNome('')
       setEmail('')
       setTelefone('')
+      setIdade('')
       setMensagem('Usuário cadastrado com sucesso!')
     } catch (error) {
       console.log('Erro ao cadastrar usuário: ', error)
@@ -77,7 +79,19 @@ export default function CadastroPage() {
           />
         </div>
 
-        <button type='submit'>Cadastrar cliente</button>
+        <div className="campo-form">
+          <label htmlFor="idade">Idade</label>
+          <input
+            type="number"
+            id='idade'
+            onChange={event => setIdade(event.target.value)}
+            placeholder='Ex.: 25'
+            required
+            value={idade}
+          />
+        </div>
+
+        <button type='submit'>Cadastrar aluno</button>
         {mensagem && <p className="form-message success" role="status">{mensagem}</p>}
         {erro && <p className="form-message error" role="alert">{erro}</p>}
       </form>
