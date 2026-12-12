@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './styles.css'
+import api from '../../services/api'
 
 export default function Cadastrar() {
     const [nome, setNome] = useState('')
@@ -8,69 +9,93 @@ export default function Cadastrar() {
     const [mensagem, setMensagem] = useState('')
     const [erro, setErro] = useState('')
 
-    async function  cadastrarClientes(event) {
-        //  Evita que a página seja recarregada quando mudar os dados.
+    async function cadastrarClientes(event) {
         event.preventDefault()
         setMensagem('')
         setErro('')
 
-        // O código abaixo pode dar erro.
-        // O try é para tentar
-        // O catch é para capturar o erro e mostrar uma mensagem
-        // mais organizada para o usuário.
-        try{
-            await api.post('/clientes', {nome, email, telefone})
+        try {
+            await api.post('/clientes', { nome, email, telefone })
             setNome('')
             setEmail('')
             setTelefone('')
-            setMensagem('Usuário cadastrado com sucesso!')
+            setMensagem('Cliente cadastrado com sucesso!')
 
         } catch (error) {
-            console.log('erro ao cadastrar usuário: ', error)
+            console.error('Erro ao cadastrar cliente:', error)
             setErro('Não foi possível cadastrar no momento.')
         }
-        
     }
 
-    // Formulário HTML.
-    return(
-        <div>
-            <h1>Cadastrar Clientes</h1>
-            <p>Preencha os campos abaixo:</p>
+    return (
+        <section className="cadastro-page">
+            <div className="cadastro-heading">
+                <span className="cadastro-eyebrow">GESTÃO DE CLIENTES</span>
+                <h1>Novo cliente</h1>
+                <p>Preencha os dados abaixo para adicionar um cliente ao seu cadastro.</p>
+            </div>
 
-            <form onSubmit={cadastrarClientes}>
-                <label htmlFor="nome"Nome completo></label>
-                <imput
-                    type="text"
-                    id='nome'
-                    onChange={event => setNome(event.target.value)}
-                    placeholder='Ex.:Ana Silva'
-                    required
-                    value={nome}
-                    />
+            <form className="cadastro-card" onSubmit={cadastrarClientes}>
+                <div className="cadastro-card-heading">
+                    <span className="cadastro-icon" aria-hidden="true">+</span>
+                    <div>
+                        <h2>Dados do cliente</h2>
+                        <p>As informações com * são obrigatórias.</p>
+                    </div>
+                </div>
 
-                     <label htmlFor="nome"E-mail></label>
-                <imput
-                    type="email"
-                    id='email'
-                    onChange={event => setEmail(event.target.value)}
-                    placeholder='Ex.:ana@email.com'
-                    required
-                    value={email}
-                    />
+                <div className="cadastro-fields">
+                    <div className="cadastro-field">
+                        <label htmlFor="nome">Nome completo <span>*</span></label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            autoComplete="name"
+                            onChange={event => setNome(event.target.value)}
+                            placeholder="Ex.: Ana Silva"
+                            required
+                            value={nome}
+                        />
+                    </div>
 
-                     <label htmlFor="nome"Telefone></label>
-                <imput
-                    type="telefone"
-                    id='telefone'
-                    onChange={event => setTelefone(event.target.value)}
-                    placeholder='Ex.:71 98946-4547'
-                    required
-                    value={telefone}
-                    />
-                
-                <button type='submit'>Cadastra</button>
+                    <div className="cadastro-field">
+                        <label htmlFor="email">E-mail <span>*</span></label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autoComplete="email"
+                            onChange={event => setEmail(event.target.value)}
+                            placeholder="Ex.: ana@email.com"
+                            required
+                            value={email}
+                        />
+                    </div>
+
+                    <div className="cadastro-field">
+                        <label htmlFor="telefone">Telefone <span>*</span></label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            autoComplete="tel"
+                            onChange={event => setTelefone(event.target.value)}
+                            placeholder="Ex.: (71) 98946-4547"
+                            required
+                            value={telefone}
+                        />
+                    </div>
+                </div>
+
+                <div className="cadastro-card-footer">
+                    <p>Revise os dados antes de salvar.</p>
+                    <button type="submit">Cadastrar cliente <span aria-hidden="true">→</span></button>
+                </div>
+
+                {mensagem && <p className="form-message success" role="status">{mensagem}</p>}
+                {erro && <p className="form-message error" role="alert">{erro}</p>}
             </form>
-        </div>
+        </section>
     )
 }

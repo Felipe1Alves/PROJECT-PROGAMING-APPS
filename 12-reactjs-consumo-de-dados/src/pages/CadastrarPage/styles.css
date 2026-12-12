@@ -1,0 +1,230 @@
+.cadastro-page {
+  position: relative;
+  isolation: isolate;
+  width: min(100% - 40px, 760px);
+  margin: 0 auto;
+  padding: 64px 0 88px;
+  color: #172b3a;
+  text-align: left;
+}
+
+.cadastro-page::before {
+  position: absolute;
+  z-index: -1;
+  top: 34px;
+  left: 50%;
+  width: 580px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(42, 190, 163, 0.13), transparent 70%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.cadastro-heading {
+  margin-bottom: 30px;
+}
+
+.cadastro-eyebrow {
+  color: #168a78;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.cadastro-heading h1 {
+  margin: 10px 0 8px;
+  color: #172b3a;
+  font-size: clamp(34px, 6vw, 46px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.cadastro-heading > p {
+  color: #697b87;
+  font-size: 16px;
+}
+
+.cadastro-card {
+  padding: 34px;
+  border: 1px solid rgba(212, 225, 228, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 22px 65px rgba(28, 57, 68, 0.1);
+}
+
+.cadastro-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eaf0f1;
+}
+
+.cadastro-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: #e8f7f3;
+  color: #168a78;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.cadastro-card-heading h2 {
+  margin: 0 0 4px;
+  color: #203847;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cadastro-card-heading p,
+.cadastro-card-footer > p {
+  color: #84939b;
+  font-size: 13px;
+}
+
+.cadastro-fields {
+  display: grid;
+  gap: 21px;
+  padding: 26px 0 28px;
+}
+
+.cadastro-field {
+  display: grid;
+  gap: 8px;
+}
+
+.cadastro-field label {
+  color: #344b58;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.cadastro-field label span {
+  color: #df695e;
+}
+
+.cadastro-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 15px;
+  border: 1px solid #dce6e8;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfdfd;
+  color: #203847;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.cadastro-field input::placeholder {
+  color: #a4b0b5;
+}
+
+.cadastro-field input:hover {
+  border-color: #b7cecc;
+}
+
+.cadastro-field input:focus {
+  border-color: #26a58e;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(38, 165, 142, 0.13);
+}
+
+.cadastro-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 23px;
+  border-top: 1px solid #eaf0f1;
+}
+
+.cadastro-card-footer button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #168a78;
+  box-shadow: 0 8px 18px rgba(22, 138, 120, 0.2);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.cadastro-card-footer button:hover {
+  background: #107764;
+  box-shadow: 0 10px 22px rgba(22, 138, 120, 0.27);
+  transform: translateY(-1px);
+}
+
+.cadastro-card-footer button:focus-visible {
+  outline: 3px solid rgba(38, 165, 142, 0.35);
+  outline-offset: 3px;
+}
+
+.cadastro-card-footer button span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.form-message {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.form-message.success {
+  background: #eaf8f1;
+  color: #176746;
+}
+
+.form-message.error {
+  background: #fff0ee;
+  color: #a33e36;
+}
+
+@media (max-width: 600px) {
+  .cadastro-page {
+    width: min(100% - 32px, 760px);
+    padding: 42px 0 60px;
+  }
+
+  .cadastro-heading {
+    margin-bottom: 24px;
+  }
+
+  .cadastro-heading > p {
+    font-size: 14px;
+  }
+
+  .cadastro-card {
+    padding: 23px 20px;
+    border-radius: 16px;
+  }
+
+  .cadastro-card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cadastro-card-footer button {
+    width: 100%;
+  }
+}
