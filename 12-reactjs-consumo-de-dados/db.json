@@ -1,19 +1,29 @@
 {
-    "clientes" : [
-        {
-            "nome " : "Ana Silva",
-            "email" : "ana@gmail.com",
-            "telefone" : "71 6546213"
-        },
-        {
-            "nome" : "Marta Santos",
-            "email" : "marta@gmail.com",
-            "telefone" : "71 4165132"
-        },
-        {
-             "nome " : "José Santana",
-            "email" : "jose@gmail.com",
-            "telefone" : "71 1651351"
-        }
-    ]
+  "clientes": [
+    {
+      "nome ": "Ana Silva",
+      "email": "ana@gmail.com",
+      "telefone": "71 6546213",
+      "id": "eOVfrNJUGig"
+    },
+    {
+      "nome": "Marta Santos",
+      "email": "marta@gmail.com",
+      "telefone": "71 4165132",
+      "id": "AkXVw6EJfH0"
+    },
+    {
+      "nome ": "José Santana",
+      "email": "jose@gmail.com",
+      "telefone": "71 1651351",
+      "id": "MgZFb1q-7mk"
+    },
+    {
+      "nome": "Fabio santos souza",
+      "email": "fabio@gmail.com",
+      "telefone": "71988786765",
+      "id": "8CKhkuVEpFA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
