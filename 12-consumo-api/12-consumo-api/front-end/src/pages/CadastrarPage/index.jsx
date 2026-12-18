@@ -8,6 +8,7 @@ export default function CadastrarPage() {
   const [idade, setIdade] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
+  const [cep, setCep] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
@@ -17,12 +18,13 @@ export default function CadastrarPage() {
     setErro('')
 
     try {
-      await api.post('/usuarios', { nome, sobrenome, idade, email, telefone })
+      await api.post('/usuarios', { nome, sobrenome, idade, email, telefone, cep })
       setNome('')
       setSobrenome('')
       setIdade('')
       setEmail('')
       setTelefone('')
+      setCep('')
       setMensagem('Usuário cadastrado com sucesso.')
     } catch (error) {
       console.error('Erro ao cadastrar usuário:', error)
@@ -92,6 +94,17 @@ export default function CadastrarPage() {
           required
           type='tel'
           value={telefone}
+        />
+        
+        <label htmlFor='cep'>CEP</label>
+        <input
+          autoComplete='postal-code'
+          id='cep'
+          onChange={event => setCep(event.target.value)}
+          placeholder='00000-000'
+          required
+          type='text'
+          value={cep}
         />
 
         <button type='submit'>Cadastrar usuário</button>
